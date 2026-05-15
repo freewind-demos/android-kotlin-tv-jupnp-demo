@@ -53,6 +53,9 @@ dependencies {
     implementation("org.jupnp:org.jupnp.support:3.0.4")
     implementation("org.jupnp:org.jupnp.android:3.0.4")
     implementation("org.slf4j:slf4j-android:1.7.36")
+    implementation("org.eclipse.jetty:jetty-client:9.4.56.v20240826")
+    implementation("org.eclipse.jetty:jetty-server:9.4.56.v20240826")
+    implementation("org.eclipse.jetty:jetty-servlet:9.4.56.v20240826")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")

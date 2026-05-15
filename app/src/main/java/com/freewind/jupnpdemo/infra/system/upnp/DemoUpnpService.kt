@@ -1,6 +1,8 @@
 package com.freewind.jupnpdemo.infra.system.upnp
 
 import android.content.Context
+import android.provider.Settings
+import java.util.UUID
 import org.jupnp.UpnpServiceConfiguration
 import org.jupnp.android.AndroidUpnpServiceImpl
 import org.jupnp.android.AndroidRouter
@@ -27,6 +29,7 @@ import org.jupnp.support.renderingcontrol.lastchange.RenderingControlLastChangeP
 class DemoUpnpService : AndroidUpnpServiceImpl() {
     override fun onCreate() {
         super.onCreate()
+        upnpService.startup()
         try {
             upnpService.registry.addDevice(createDevice())
         } catch (e: ValidationException) {
@@ -71,7 +74,7 @@ class DemoUpnpService : AndroidUpnpServiceImpl() {
         connectionManagerService.manager = DefaultServiceManager(connectionManagerService, ConnectionManagerService::class.java)
 
         return LocalDevice(
-            DeviceIdentity(UDN.uniqueSystemIdentifier("freewind-jupnp-renderer")),
+            DeviceIdentity(UDN(deviceUuid())),
             UDADeviceType("MediaRenderer", 1),
             DeviceDetails(
                 "Freewind jUPnP Renderer",
@@ -82,5 +85,11 @@ class DemoUpnpService : AndroidUpnpServiceImpl() {
             ),
             arrayOf(avTransportService, renderingControlService, connectionManagerService),
         )
+    }
+
+    private fun deviceUuid(): UUID {
+        val androidId =
+            Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID).orEmpty()
+        return UUID.nameUUIDFromBytes("freewind-jupnp-renderer:$androidId".toByteArray())
     }
 }
