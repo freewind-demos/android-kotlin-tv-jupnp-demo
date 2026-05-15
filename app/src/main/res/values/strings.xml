@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">jUPnP Renderer Demo</string>
+    <string name="renderer_hint">同一局域网内，用 DLNA/UPnP 控制端投媒体 URL 到本机。</string>
+</resources>

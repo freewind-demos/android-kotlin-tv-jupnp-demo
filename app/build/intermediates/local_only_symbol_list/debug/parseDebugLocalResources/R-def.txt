@@ -1,0 +1,17 @@
+R_DEF: Internal format may change without notice
+local
+color black
+drawable ic_launcher_foreground
+id deviceNameText
+id metaText
+id playerView
+id statusText
+id subtitleText
+id titleText
+id uriText
+layout activity_main
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string renderer_hint
+style Theme.JupnpDemo
