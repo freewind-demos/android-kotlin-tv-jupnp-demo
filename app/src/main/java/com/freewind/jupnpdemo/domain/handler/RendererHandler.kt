@@ -20,30 +20,36 @@ class RendererHandler(
     }
 
     fun onPlay() {
+        store.setLastEvent("Play")
         store.setPlaybackStatus(PlaybackStatus.PLAYING)
         playerSystemApi.play()
     }
 
     fun onPause() {
+        store.setLastEvent("Pause")
         store.setPlaybackStatus(PlaybackStatus.PAUSED)
         playerSystemApi.pause()
     }
 
     fun onStop() {
+        store.setLastEvent("Stop")
         store.setPlaybackStatus(PlaybackStatus.STOPPED)
         playerSystemApi.stop()
     }
 
     fun onSeek(positionMs: Long) {
+        store.setLastEvent("Seek:$positionMs")
         playerSystemApi.seekTo(positionMs)
     }
 
     fun onSetVolume(percent: Int) {
+        store.setLastEvent("SetVolume:$percent")
         store.setVolume(percent)
         playerSystemApi.setVolume(percent)
     }
 
     fun onSetMuted(isMuted: Boolean) {
+        store.setLastEvent("SetMute:$isMuted")
         store.setMuted(isMuted)
         playerSystemApi.setMuted(isMuted)
     }
@@ -53,10 +59,12 @@ class RendererHandler(
     }
 
     override fun onBuffering() {
+        store.setLastEvent("PlayerBuffering")
         store.setPlaybackStatus(PlaybackStatus.BUFFERING)
     }
 
     override fun onReady(durationMs: Long) {
+        store.setLastEvent("PlayerReady")
         store.setPosition(playerSystemApi.getPositionMs(), durationMs)
     }
 
@@ -65,6 +73,7 @@ class RendererHandler(
     }
 
     override fun onEnded() {
+        store.setLastEvent("PlayerEnded")
         store.setPlaybackStatus(PlaybackStatus.STOPPED)
     }
 

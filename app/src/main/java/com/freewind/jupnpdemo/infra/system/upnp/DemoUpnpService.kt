@@ -22,7 +22,6 @@ import org.jupnp.model.types.UDN
 import org.jupnp.protocol.ProtocolFactory
 import org.jupnp.registry.Registry
 import org.jupnp.support.avtransport.lastchange.AVTransportLastChangeParser
-import org.jupnp.support.connectionmanager.ConnectionManagerService
 import org.jupnp.support.lastchange.LastChangeAwareServiceManager
 import org.jupnp.support.renderingcontrol.lastchange.RenderingControlLastChangeParser
 
@@ -70,8 +69,9 @@ class DemoUpnpService : AndroidUpnpServiceImpl() {
 
         @Suppress("UNCHECKED_CAST")
         val connectionManagerService =
-            binder.read(ConnectionManagerService::class.java) as LocalService<ConnectionManagerService>
-        connectionManagerService.manager = DefaultServiceManager(connectionManagerService, ConnectionManagerService::class.java)
+            binder.read(DemoConnectionManagerService::class.java) as LocalService<DemoConnectionManagerService>
+        connectionManagerService.manager =
+            DefaultServiceManager(connectionManagerService, DemoConnectionManagerService::class.java)
 
         return LocalDevice(
             DeviceIdentity(UDN(deviceUuid())),

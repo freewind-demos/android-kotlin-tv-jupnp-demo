@@ -92,6 +92,7 @@ class MainActivity : ComponentActivity() {
                 append(it)
             }
         }
+        binding.eventText.text = "Event: ${state.lastEvent}"
         binding.uriText.text = "URI: ${state.currentUri ?: "-"}"
         binding.metaText.text = "Meta: ${state.currentMetaData ?: "-"}"
     }

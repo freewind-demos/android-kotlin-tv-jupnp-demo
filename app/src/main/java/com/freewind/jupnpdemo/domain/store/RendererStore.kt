@@ -16,6 +16,7 @@ class RendererStore {
             it.copy(
                 currentUri = uri,
                 currentMetaData = metaData,
+                lastEvent = "SetAVTransportURI",
                 playbackStatus = PlaybackStatus.BUFFERING,
                 lastError = null,
             )
@@ -24,6 +25,10 @@ class RendererStore {
 
     fun setPlaybackStatus(status: PlaybackStatus) {
         mutableState.update { it.copy(playbackStatus = status) }
+    }
+
+    fun setLastEvent(event: String) {
+        mutableState.update { it.copy(lastEvent = event) }
     }
 
     fun setPosition(positionMs: Long, durationMs: Long) {
@@ -39,6 +44,12 @@ class RendererStore {
     }
 
     fun setError(message: String) {
-        mutableState.update { it.copy(playbackStatus = PlaybackStatus.ERROR, lastError = message) }
+        mutableState.update {
+            it.copy(
+                playbackStatus = PlaybackStatus.ERROR,
+                lastError = message,
+                lastEvent = "PlayerError",
+            )
+        }
     }
 }
